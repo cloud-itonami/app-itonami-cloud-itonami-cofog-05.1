@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-cofog-05.1
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.wastecollectionrobotics.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-cofog-05.1")
+  (:iri-base "https://itonami.cloud/ns/waste-collection-robotics#")
+
+  (class :waste-collection-robotics/CollectionRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-collection-robotics/DomainGovernedArtifact])
+    (:primary-key :waste-collection-robotics/routeId)
+    (:required [:waste-collection-robotics/routeId :waste-collection-robotics/routeName :waste-collection-robotics/scheduledStart :waste-collection-robotics/scheduledEnd :waste-collection-robotics/estimatedDurationMinutes :waste-collection-robotics/isActive :waste-collection-robotics/sortingId :waste-collection-robotics/dispatchId])
+    (:invariant "All actions must be :effect :propose only; no direct robot control authority is exercised.")
+    (:meaning "Governor-gated actor that enforces propose-only effects, closed operation set, and human-approval interrupts before any dispatch is committe"))
+
+  (class :waste-collection-robotics/WasteSortingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-collection-robotics/DomainGovernedArtifact])
+    (:primary-key :waste-collection-robotics/sortingId)
+    (:required [:waste-collection-robotics/sortingId :waste-collection-robotics/materialCategory :waste-collection-robotics/weightKilograms :waste-collection-robotics/contaminationLevel :waste-collection-robotics/loggedAt :waste-collection-robotics/escalationId])
+    (:invariant "Advisor output is advisory only; final dispatch authority rests with the governor.")
+    (:meaning "Langgraph StateGraph node responsible for route optimization and dispatch recommendation based on fleet telemetry and waste volume forecasts"))
+
+  (class :waste-collection-robotics/RouteDispatchOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-collection-robotics/DomainGovernedArtifact])
+    (:primary-key :waste-collection-robotics/dispatchId)
+    (:required [:waste-collection-robotics/dispatchId :waste-collection-robotics/robotId :waste-collection-robotics/dispatchStatus :waste-collection-robotics/issuedAt :waste-collection-robotics/requiresHumanApproval :waste-collection-robotics/ledgerEntryId])
+    (:invariant "Entries are immutable once appended; no entry may be modified or deleted.")
+    (:meaning "Append-only immutable ledger recording all governor decisions, operational events, and escalation resolutions for municipal compliance."))
+
+  (class :waste-collection-robotics/ContaminationEscalation
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-collection-robotics/DomainGovernedArtifact])
+    (:primary-key :waste-collection-robotics/escalationId)
+    (:required [:waste-collection-robotics/escalationId :waste-collection-robotics/severityLevel :waste-collection-robotics/detectedAt :waste-collection-robotics/resolvedAt :waste-collection-robotics/isResolved])
+    (:invariant "Any contamination score above the critical threshold must trigger an escalation before further sorting proceeds.")
+    (:meaning "Threshold-checking gate that halts route progression when contamination levels exceed defined safety limits."))
+
+  (class :waste-collection-robotics/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-collection-robotics/DomainGovernedArtifact])
+    (:primary-key :waste-collection-robotics/ledgerEntryId)
+    (:required [:waste-collection-robotics/ledgerEntryId :waste-collection-robotics/eventType :waste-collection-robotics/recordedAt :waste-collection-robotics/governorDecision :waste-collection-robotics/isImmutable])
+    (:invariant "Only robots with isOperational=true may be assigned to active dispatch orders.")
+    (:meaning "Registry of robot fleet members with operational status, capability profiles, and maintenance records."))
+
+  (class :waste-collection-robotics/RobotFleetMember
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-collection-robotics/DomainGovernedArtifact])
+    (:primary-key :waste-collection-robotics/robotId)
+    (:required [:waste-collection-robotics/robotId :waste-collection-robotics/robotModel :waste-collection-robotics/batteryLevelPercent :waste-collection-robotics/isOperational :waste-collection-robotics/lastMaintenanceAt :waste-collection-robotics/routeId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An autonomous waste-collection robot registered in the fleet, with operational status and capability profile."))
+
+  (relation :waste-collection-robotics/routeAssignedToRobot
+    (:from :waste-collection-robotics/CollectionRoute)
+    (:to :waste-collection-robotics/RobotFleetMember)
+    (:foreign-key :waste-collection-robotics/routeId))
+
+  (relation :waste-collection-robotics/sortingRecordBelongsToRoute
+    (:from :waste-collection-robotics/WasteSortingRecord)
+    (:to :waste-collection-robotics/CollectionRoute)
+    (:foreign-key :waste-collection-robotics/sortingId))
+
+  (relation :waste-collection-robotics/dispatchOrderCoversRoute
+    (:from :waste-collection-robotics/RouteDispatchOrder)
+    (:to :waste-collection-robotics/CollectionRoute)
+    (:foreign-key :waste-collection-robotics/dispatchId))
+
+  (relation :waste-collection-robotics/escalationTriggeredBySorting
+    (:from :waste-collection-robotics/ContaminationEscalation)
+    (:to :waste-collection-robotics/WasteSortingRecord)
+    (:foreign-key :waste-collection-robotics/escalationId))
+
+  (relation :waste-collection-robotics/ledgerEntryRecordsEvent
+    (:from :waste-collection-robotics/AuditLedgerEntry)
+    (:to :waste-collection-robotics/RouteDispatchOrder)
+    (:foreign-key :waste-collection-robotics/ledgerEntryId))
+
+  (action :waste-collection-robotics/log-route-pickup
+    (:target :waste-collection-robotics/CollectionRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a route pickup event, updating route status and appending to the audit ledger."))
+
+  (action :waste-collection-robotics/log-sorting-result
+    (:target :waste-collection-robotics/WasteSortingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a waste sorting outcome including material category, weight, and contamination level."))
+
+  (action :waste-collection-robotics/schedule-route-dispatch
+    (:target :waste-collection-robotics/RouteDispatchOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Proposes a dispatch order assigning a robot to a collection route, subject to governor approval."))
+
+  (action :waste-collection-robotics/escalate-contamination
+    (:target :waste-collection-robotics/ContaminationEscalation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a contamination escalation when sorting detects material exceeding safety thresholds."))
+
+  (action :waste-collection-robotics/commit-dispatch-order
+    (:target :waste-collection-robotics/RouteDispatchOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commits a previously proposed dispatch order after governor approval and human-approval interrupt resolution."))
+
+)

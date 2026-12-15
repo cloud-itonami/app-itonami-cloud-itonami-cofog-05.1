@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-cofog-05-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiCofog051",
+  "ontologySha256": "9179d7b35d343321682c9e9716ecb6b203260ed1a7af0f540925d78cacaa38c9",
+  "ontologyMetadataSha256": "d853e70733460294bf654d925a56e29934d6a1a98136ca9484c5375c38c54e90",
+  "sdkTreeSha256": "c09f07b577cc345ae44e4732051b3dc8d3dc84cb05f8b9db2efa5b39b0c0448b",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d87d69c822aa821ea148fa36911d37b3772851831dd5aa2d4fa500fb98836eca"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5fcf5c9e5556fa8cbad47efa44fd6878d398ca3fe2bb49952a73fa99f4bce934"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d213d68473e9a275f3857e36d69ae00dd727d97ad2a87581d5de2a6515d265d4"
+    },
+    {
+      "path": "sdk/ontology/actions/commitDispatchOrder.ts",
+      "sha256": "1befa87ad044d2f43c95f171d77d1369f4a1b416e39b06909e695092aac54b19"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateContamination.ts",
+      "sha256": "11da977f03713cbbc271c4efbe655c1d6515b271b41109b4fa75b6678c9a6319"
+    },
+    {
+      "path": "sdk/ontology/actions/logRoutePickup.ts",
+      "sha256": "9a47f5f901b31216b7e397628d9f8fa84c54139bde214a87ca51e0fdc016f985"
+    },
+    {
+      "path": "sdk/ontology/actions/logSortingResult.ts",
+      "sha256": "9e443846c0e6ef22d30d1d289f65152f3488cc84b95ca11ae35585159f6a9eb5"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleRouteDispatch.ts",
+      "sha256": "108678be00cd3ed9642bccab6a948126ff0c4a1c0d2d5fd921d2479cd98634fe"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "38909af07c896d6414c514eab6999ceae188ad88a88bae246653ea4d5e9b0436"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a1a9e0afb6a4538bcb58ba985c5ddfa28bc96ad1562ece4551fa4c52f08dcd10"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "328ef9ccc6664fbbc91981b29cb49afc5e696443b72d8cd2b2437a93305a205b"
+    },
+    {
+      "path": "sdk/ontology/objects/CollectionRoute.ts",
+      "sha256": "450a9438d1f27f27ff78af3443bbe93e56a0154812235fc93e6b3825c55c3552"
+    },
+    {
+      "path": "sdk/ontology/objects/ContaminationEscalation.ts",
+      "sha256": "d14ae58554943f0b2dfd3767ab150aa4d2df556463c4ce4a9958683fc876be60"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotFleetMember.ts",
+      "sha256": "145f2deb66c0ff7503043611c6dc0087830c7d894c3704fdfcf8e27664491f96"
+    },
+    {
+      "path": "sdk/ontology/objects/RouteDispatchOrder.ts",
+      "sha256": "c8ef3d61f69aefe4fc58fe7c29cd2e0532362bba793b5de4966978bf2fe6024d"
+    },
+    {
+      "path": "sdk/ontology/objects/WasteSortingRecord.ts",
+      "sha256": "4c691e3fb178380212f5606ba10bab3c213bd12b1af18de43c3e54bf203195c2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
