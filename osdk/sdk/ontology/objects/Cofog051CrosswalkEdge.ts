@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CollectionRoute } from './CollectionRoute.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Cofog051ConceptNode } from './Cofog051ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RouteDispatchOrder {
+export namespace Cofog051CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dispatchId'
-    | 'dispatchStatus'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuedAt'
-    | 'ledgerEntryId'
-    | 'requiresHumanApproval'
-    | 'robotId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dispatchOrders: CollectionRoute.ObjectSet;
-    readonly recordedEvent: $SingleLinkAccessor<AuditLedgerEntry>;
+    readonly sourceConcept: $SingleLinkAccessor<Cofog051ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,9 @@ export namespace RouteDispatchOrder {
     /**
      *   property status: active
      *
-     *   display name: 'DispatchId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dispatchId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispatchStatus'
-     */
-    readonly dispatchStatus: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace RouteDispatchOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LedgerEntryId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ledgerEntryId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresHumanApproval'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresHumanApproval: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace RouteDispatchOrder {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RouteDispatchOrder, RouteDispatchOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Cofog051CrosswalkEdge, Cofog051CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RouteDispatchOrder.Props = keyof RouteDispatchOrder.Props,
-  > = $Osdk.Instance<RouteDispatchOrder, OPTIONS, K>;
+    K extends keyof Cofog051CrosswalkEdge.Props = keyof Cofog051CrosswalkEdge.Props,
+  > = $Osdk.Instance<Cofog051CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RouteDispatchOrder.Props = keyof RouteDispatchOrder.Props,
+    K extends keyof Cofog051CrosswalkEdge.Props = keyof Cofog051CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RouteDispatchOrder extends $ObjectTypeDefinition {
+export interface Cofog051CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RouteDispatchOrder';
-  primaryKeyApiName: 'dispatchId';
+  apiName: 'Cofog051CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RouteDispatchOrder.ObjectSet;
-    props: RouteDispatchOrder.Props;
-    linksType: RouteDispatchOrder.Links;
-    strictProps: RouteDispatchOrder.StrictProps;
-    requiredProps: 'dispatchId';
-    apiName: 'RouteDispatchOrder';
-    description: 'A dispatch order issued by the governor to assign a robot to a collection route.';
-    displayName: 'Route Dispatch Order';
+    objectSet: Cofog051CrosswalkEdge.ObjectSet;
+    props: Cofog051CrosswalkEdge.Props;
+    linksType: Cofog051CrosswalkEdge.Links;
+    strictProps: Cofog051CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Cofog051CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting COFOG-05.1 concepts to external registries.';
+    displayName: 'COFOG-05.1 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface RouteDispatchOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dispatchOrders: $ObjectMetadata.Link<CollectionRoute, true>;
-      recordedEvent: $ObjectMetadata.Link<AuditLedgerEntry, false>;
+      sourceConcept: $ObjectMetadata.Link<Cofog051ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'dispatchId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,9 @@ export interface RouteDispatchOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispatchId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dispatchId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispatchStatus'
-       */
-      dispatchStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface RouteDispatchOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'MappingRelation'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerEntryId'
+       *   display name: 'OntologyVerificationState'
        */
-      ledgerEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresHumanApproval'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresHumanApproval: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'TargetConceptCode'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface RouteDispatchOrder extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RouteDispatchOrder';
+    rid: 'ri.Cofog051CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'dispatchId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RouteDispatchOrder = {
+export const Cofog051CrosswalkEdge = {
   type: 'object',
-  apiName: 'RouteDispatchOrder',
+  apiName: 'Cofog051CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'dispatchId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RouteDispatchOrder',
+    rid: 'ri.Cofog051CrosswalkEdge',
   },
-} satisfies RouteDispatchOrder & { internalDoNotUseMetadata: { rid: string } } as RouteDispatchOrder;
+} satisfies Cofog051CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Cofog051CrosswalkEdge;
