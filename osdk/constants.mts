@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-cofog-05.1" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-cofog-05-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.wastecollectionrobotics" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.cofog051" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiCofog051" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Municipal Waste Collection Robotics Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governor-gated ontology for autonomous municipal waste-collection route dispatch, sorting, and audit-ledger operations under COFOG 05.1." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/waste-collection-robotics-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "COFOG-05.1 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "COFOG-05.1: cloud-itonami-cofog-05.1" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ContentAddressedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "cofog051ToRepositoryAnchor",
+    "fromObject": "Cofog051SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "cofog051ToCanonicalParent",
+    "fromObject": "Cofog051SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 10 as const;
+export const SDK_PACKAGE_NAME = "@itonami/cofog-05-1-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CollectionRoute": "routeId",
-  "WasteSortingRecord": "sortingId",
-  "RouteDispatchOrder": "dispatchId",
-  "ContaminationEscalation": "escalationId",
-  "AuditLedgerEntry": "ledgerEntryId",
-  "RobotFleetMember": "robotId"
+  "Cofog051SchemeEntry": "schemeEntryId",
+  "Cofog051ConceptNode": "conceptNodeId",
+  "Cofog051CrosswalkEdge": "crosswalkEdgeId",
+  "Cofog051Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-route-pickup": {
-    "objectType": "CollectionRoute",
-    "primaryKey": "routeId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Cofog051SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "log-sorting-result": {
-    "objectType": "WasteSortingRecord",
-    "primaryKey": "sortingId"
+  "register-concept-node": {
+    "objectType": "Cofog051ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "schedule-route-dispatch": {
-    "objectType": "RouteDispatchOrder",
-    "primaryKey": "dispatchId"
-  },
-  "escalate-contamination": {
-    "objectType": "ContaminationEscalation",
-    "primaryKey": "escalationId"
-  },
-  "commit-dispatch-order": {
-    "objectType": "RouteDispatchOrder",
-    "primaryKey": "dispatchId"
+  "record-crosswalk-edge": {
+    "objectType": "Cofog051CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

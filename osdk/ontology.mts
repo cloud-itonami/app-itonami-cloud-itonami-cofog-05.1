@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,291 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objCollectionRoute = defineObject({
-  apiName: "CollectionRoute",
-  displayName: "Collection Route",
-  pluralDisplayName: "Collection Routes",
-  description: "A planned or executed waste-collection route assigned to a robot fleet member, covering pickup zones and sorting stops.",
-  primaryKeyPropertyApiName: "routeId",
-  titlePropertyApiName: "routeId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objCofog051SchemeEntry = defineObject({
+  apiName: "Cofog051SchemeEntry",
+  displayName: "COFOG-05.1 Scheme Entry",
+  pluralDisplayName: "COFOG-05.1 Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (COFOG-05.1).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    routeId: str(),
-    routeName: str(),
-    scheduledStart: ts(),
-    scheduledEnd: ts(),
-    estimatedDurationMinutes: int(),
-    isActive: bool(),
-    sortingId: str(),
-    dispatchId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objWasteSortingRecord = defineObject({
-  apiName: "WasteSortingRecord",
-  displayName: "Waste Sorting Record",
-  pluralDisplayName: "Waste Sorting Records",
-  description: "An individual sorting event logged during route execution, capturing material category and weight.",
-  primaryKeyPropertyApiName: "sortingId",
-  titlePropertyApiName: "sortingId",
+export const objCofog051ConceptNode = defineObject({
+  apiName: "Cofog051ConceptNode",
+  displayName: "COFOG-05.1 Concept Node",
+  pluralDisplayName: "COFOG-05.1 Concept Nodes",
+  description: "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    sortingId: str(),
-    materialCategory: str(),
-    weightKilograms: dbl(),
-    contaminationLevel: dbl(),
-    loggedAt: ts(),
-    escalationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objRouteDispatchOrder = defineObject({
-  apiName: "RouteDispatchOrder",
-  displayName: "Route Dispatch Order",
-  pluralDisplayName: "Route Dispatch Orders",
-  description: "A dispatch order issued by the governor to assign a robot to a collection route.",
-  primaryKeyPropertyApiName: "dispatchId",
-  titlePropertyApiName: "dispatchId",
+export const objCofog051CrosswalkEdge = defineObject({
+  apiName: "Cofog051CrosswalkEdge",
+  displayName: "COFOG-05.1 Crosswalk Edge",
+  pluralDisplayName: "COFOG-05.1 Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting COFOG-05.1 concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    dispatchId: str(),
-    robotId: str(),
-    dispatchStatus: str(),
-    issuedAt: ts(),
-    requiresHumanApproval: bool(),
-    ledgerEntryId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objContaminationEscalation = defineObject({
-  apiName: "ContaminationEscalation",
-  displayName: "Contamination Escalation",
-  pluralDisplayName: "Contamination Escalations",
-  description: "An escalation event triggered when waste contamination exceeds threshold during sorting.",
-  primaryKeyPropertyApiName: "escalationId",
-  titlePropertyApiName: "escalationId",
+export const objCofog051Receipt = defineObject({
+  apiName: "Cofog051Receipt",
+  displayName: "COFOG-05.1 Yataverse Receipt",
+  pluralDisplayName: "COFOG-05.1 Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for COFOG-05.1.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    escalationId: str(),
-    severityLevel: str(),
-    detectedAt: ts(),
-    resolvedAt: ts(),
-    isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objAuditLedgerEntry = defineObject({
-  apiName: "AuditLedgerEntry",
-  displayName: "Audit Ledger Entry",
-  pluralDisplayName: "Audit Ledger Entrys",
-  description: "An append-only immutable record in the audit ledger capturing governor decisions and operational events.",
-  primaryKeyPropertyApiName: "ledgerEntryId",
-  titlePropertyApiName: "ledgerEntryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    ledgerEntryId: str(),
-    eventType: str(),
-    recordedAt: ts(),
-    governorDecision: str(),
-    isImmutable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRobotFleetMember = defineObject({
-  apiName: "RobotFleetMember",
-  displayName: "Robot Fleet Member",
-  pluralDisplayName: "Robot Fleet Members",
-  description: "An autonomous waste-collection robot registered in the fleet, with operational status and capability profile.",
-  primaryKeyPropertyApiName: "robotId",
-  titlePropertyApiName: "robotId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    robotId: str(),
-    robotModel: str(),
-    batteryLevelPercent: int(),
-    isOperational: bool(),
-    lastMaintenanceAt: ts(),
-    routeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkRouteAssignedToRobot = defineLink({
-  apiName: "routeAssignedToRobot",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objCollectionRoute,
+    object: objCofog051SchemeEntry,
     metadata: {
-      apiName: "assignedRoutes",
-      displayName: "assignedRoutes",
-      pluralDisplayName: "assignedRoutes",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRobotFleetMember,
+    object: objCofog051ConceptNode,
     metadata: {
-      apiName: "assignedRoute",
-      displayName: "assignedRoute",
-      pluralDisplayName: "assignedRoute",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "routeId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkSortingRecordBelongsToRoute = defineLink({
-  apiName: "sortingRecordBelongsToRoute",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objWasteSortingRecord,
+    object: objCofog051ConceptNode,
     metadata: {
-      apiName: "sortingRecords",
-      displayName: "sortingRecords",
-      pluralDisplayName: "sortingRecords",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCollectionRoute,
+    object: objCofog051CrosswalkEdge,
     metadata: {
-      apiName: "parentRoute",
-      displayName: "parentRoute",
-      pluralDisplayName: "parentRoute",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sortingId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkDispatchOrderCoversRoute = defineLink({
-  apiName: "dispatchOrderCoversRoute",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objRouteDispatchOrder,
+    object: objCofog051SchemeEntry,
     metadata: {
-      apiName: "dispatchOrders",
-      displayName: "dispatchOrders",
-      pluralDisplayName: "dispatchOrders",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCollectionRoute,
+    object: objCofog051Receipt,
     metadata: {
-      apiName: "coveredRoute",
-      displayName: "coveredRoute",
-      pluralDisplayName: "coveredRoute",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "dispatchId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkEscalationTriggeredBySorting = defineLink({
-  apiName: "escalationTriggeredBySorting",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "cofog051ToRepositoryAnchor",
   one: {
-    object: objContaminationEscalation,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "escalations",
-      displayName: "escalations",
-      pluralDisplayName: "escalations",
+      apiName: "cofog051GovernedRecords",
+      displayName: "cofog051GovernedRecords",
+      pluralDisplayName: "cofog051GovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objWasteSortingRecord,
+    object: objCofog051SchemeEntry,
     metadata: {
-      apiName: "triggeringSortingRecord",
-      displayName: "triggeringSortingRecord",
-      pluralDisplayName: "triggeringSortingRecord",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "escalationId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkLedgerEntryRecordsEvent = defineLink({
-  apiName: "ledgerEntryRecordsEvent",
+export const linkToCanonicalParent = defineLink({
+  apiName: "cofog051ToCanonicalParent",
   one: {
-    object: objAuditLedgerEntry,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "ledgerEntries",
-      displayName: "ledgerEntries",
-      pluralDisplayName: "ledgerEntries",
+      apiName: "cofog051SchemeItems",
+      displayName: "cofog051SchemeItems",
+      pluralDisplayName: "cofog051SchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRouteDispatchOrder,
+    object: objCofog051SchemeEntry,
     metadata: {
-      apiName: "recordedEvent",
-      displayName: "recordedEvent",
-      pluralDisplayName: "recordedEvent",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "ledgerEntryId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionLogRoutePickup = defineCreateObjectAction({
-  objectType: objCollectionRoute,
-  apiName: "log-route-pickup",
-  displayName: "Log Route Pickup",
-  description: "Logs a route pickup event, updating route status and appending to the audit ledger.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objCofog051SchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm COFOG-05.1 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    routeId: reqStr(),
-    routeName: reqStr(),
-    scheduledStart: reqTs(),
-    scheduledEnd: reqTs(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -322,17 +363,17 @@ export const actionLogRoutePickup = defineCreateObjectAction({
   },
 });
 
-export const actionLogSortingResult = defineCreateObjectAction({
-  objectType: objWasteSortingRecord,
-  apiName: "log-sorting-result",
-  displayName: "Log Sorting Result",
-  description: "Records a waste sorting outcome including material category, weight, and contamination level.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objCofog051ConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a COFOG-05.1 concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    sortingId: reqStr(),
-    materialCategory: reqStr(),
-    weightKilograms: reqDbl(),
-    contaminationLevel: reqDbl(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -341,55 +382,17 @@ export const actionLogSortingResult = defineCreateObjectAction({
   },
 });
 
-export const actionScheduleRouteDispatch = defineCreateObjectAction({
-  objectType: objRouteDispatchOrder,
-  apiName: "schedule-route-dispatch",
-  displayName: "Schedule Route Dispatch",
-  description: "Proposes a dispatch order assigning a robot to a collection route, subject to governor approval.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objCofog051CrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from COFOG-05.1.",
   status: "active",
   parameterConfiguration: {
-    dispatchId: reqStr(),
-    robotId: reqStr(),
-    dispatchStatus: reqStr(),
-    issuedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionEscalateContamination = defineCreateObjectAction({
-  objectType: objContaminationEscalation,
-  apiName: "escalate-contamination",
-  displayName: "Escalate Contamination",
-  description: "Triggers a contamination escalation when sorting detects material exceeding safety thresholds.",
-  status: "active",
-  parameterConfiguration: {
-    escalationId: reqStr(),
-    severityLevel: reqStr(),
-    detectedAt: reqTs(),
-    resolvedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCommitDispatchOrder = defineCreateObjectAction({
-  objectType: objRouteDispatchOrder,
-  apiName: "commit-dispatch-order",
-  displayName: "Commit Dispatch Order",
-  description: "Commits a previously proposed dispatch order after governor approval and human-approval interrupt resolution.",
-  status: "active",
-  parameterConfiguration: {
-    dispatchId: reqStr(),
-    robotId: reqStr(),
-    dispatchStatus: reqStr(),
-    issuedAt: reqTs(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

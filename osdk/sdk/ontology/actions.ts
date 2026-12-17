@@ -1,5 +1,3 @@
-export { commitDispatchOrder } from './actions/commitDispatchOrder.js';
-export { escalateContamination } from './actions/escalateContamination.js';
-export { logRoutePickup } from './actions/logRoutePickup.js';
-export { logSortingResult } from './actions/logSortingResult.js';
-export { scheduleRouteDispatch } from './actions/scheduleRouteDispatch.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

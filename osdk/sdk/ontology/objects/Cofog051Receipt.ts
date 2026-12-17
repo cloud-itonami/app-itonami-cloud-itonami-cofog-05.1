@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CollectionRoute } from './CollectionRoute.js';
-import type { ContaminationEscalation } from './ContaminationEscalation.js';
+import type { Cofog051SchemeEntry } from './Cofog051SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WasteSortingRecord {
+export namespace Cofog051Receipt {
   export type PropertyKeys =
-    | 'contaminationLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'escalationId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'loggedAt'
-    | 'materialCategory'
-    | 'sortingId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'weightKilograms';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly sortingRecords: CollectionRoute.ObjectSet;
-    readonly triggeringSortingRecord: $SingleLinkAccessor<ContaminationEscalation>;
+    readonly schemeEntry: $SingleLinkAccessor<Cofog051SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContaminationLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contaminationLevel: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace WasteSortingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EscalationId'
-     */
-    readonly escalationId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,21 +70,39 @@ export namespace WasteSortingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LoggedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly loggedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterialCategory'
+     *   display name: 'ReceiptId'
      */
-    readonly materialCategory: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SortingId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sortingId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,41 +118,41 @@ export namespace WasteSortingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'WeightKilograms'
+     *   display name: 'VerifiedAt'
      */
-    readonly weightKilograms: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WasteSortingRecord, WasteSortingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Cofog051Receipt, Cofog051Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WasteSortingRecord.Props = keyof WasteSortingRecord.Props,
-  > = $Osdk.Instance<WasteSortingRecord, OPTIONS, K>;
+    K extends keyof Cofog051Receipt.Props = keyof Cofog051Receipt.Props,
+  > = $Osdk.Instance<Cofog051Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WasteSortingRecord.Props = keyof WasteSortingRecord.Props,
+    K extends keyof Cofog051Receipt.Props = keyof Cofog051Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WasteSortingRecord extends $ObjectTypeDefinition {
+export interface Cofog051Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WasteSortingRecord';
-  primaryKeyApiName: 'sortingId';
+  apiName: 'Cofog051Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WasteSortingRecord.ObjectSet;
-    props: WasteSortingRecord.Props;
-    linksType: WasteSortingRecord.Links;
-    strictProps: WasteSortingRecord.StrictProps;
-    requiredProps: 'sortingId';
-    apiName: 'WasteSortingRecord';
-    description: 'An individual sorting event logged during route execution, capturing material category and weight.';
-    displayName: 'Waste Sorting Record';
+    objectSet: Cofog051Receipt.ObjectSet;
+    props: Cofog051Receipt.Props;
+    linksType: Cofog051Receipt.Links;
+    strictProps: Cofog051Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Cofog051Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for COFOG-05.1.';
+    displayName: 'COFOG-05.1 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface WasteSortingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sortingRecords: $ObjectMetadata.Link<CollectionRoute, true>;
-      triggeringSortingRecord: $ObjectMetadata.Link<ContaminationEscalation, false>;
+      schemeEntry: $ObjectMetadata.Link<Cofog051SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sortingId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ContaminationLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      contaminationLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface WasteSortingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EscalationId'
-       */
-      escalationId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,21 +205,39 @@ export interface WasteSortingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LoggedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialCategory'
+       *   display name: 'ReceiptId'
        */
-      materialCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SortingId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sortingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,25 +253,25 @@ export interface WasteSortingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WeightKilograms'
+       *   display name: 'VerifiedAt'
        */
-      weightKilograms: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.WasteSortingRecord';
+    rid: 'ri.Cofog051Receipt';
     status: 'ACTIVE';
-    titleProperty: 'sortingId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WasteSortingRecord = {
+export const Cofog051Receipt = {
   type: 'object',
-  apiName: 'WasteSortingRecord',
+  apiName: 'Cofog051Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sortingId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WasteSortingRecord',
+    rid: 'ri.Cofog051Receipt',
   },
-} satisfies WasteSortingRecord & { internalDoNotUseMetadata: { rid: string } } as WasteSortingRecord;
+} satisfies Cofog051Receipt & { internalDoNotUseMetadata: { rid: string } } as Cofog051Receipt;

@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/waste-collection-robotics-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/cofog-05-1-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-cofog-05-v1';
 /**
